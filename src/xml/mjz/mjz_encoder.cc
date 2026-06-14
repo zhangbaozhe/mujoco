@@ -365,12 +365,14 @@ int MjzEncode(const mjSpec* spec, const mjModel* model, const mjVFS* vfs,
 
   // Pack each asset file into the archive using the unique archive paths.
   for (const auto& [archive_entry, entry] : assets) {
+    const std::string source_dir = entry.source_dir.string();
+    const std::string disk_path = entry.disk_path.string();
     mjResource* res = mju_openResource(entry.source_dir.string().c_str(),
                                        entry.disk_path.string().c_str(), vfs,
                                        error, sizeof(error));
     if (!res) {
       mju_warning("MJZ encoder: failed to open resource '%s' (dir='%s'): %s",
-                  entry.disk_path.c_str(), entry.source_dir.c_str(), error);
+                  disk_path.c_str(), source_dir.c_str(), error);
       continue;
     }
 
